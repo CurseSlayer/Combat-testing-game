@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Glass Jaw</title>
+<meta name="claude:search" content="Glass Jaw is a 3D physics fighting game set in an underground car park. You control each hand separately to punch, grab, throw and swing weapons with a floppy active-ragdoll body, in one-on-one fights, a four-way brawl, a rough basketball match or free practice. It has knockouts, broken jaws, lost teeth, blood and ten-counts. Low-poly look, inspired by Sub Rosa and similar to Gang Beasts or Toribash.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Fight view"></canvas>
+<div id="fx"></div>
+<div id="hud" hidden>
+  <div id="top"><div class="side" id="nameA"></div><div id="mid"></div><div class="side r" id="nameB"></div></div>
+  <div id="feed" aria-live="polite"></div>
+  <div id="big"></div>
+  <div id="dot"></div>
+  <div id="me" class="card"></div>
+  <div id="foe" class="card"></div>
+  <div id="hint"></div>
+  <div id="touch" hidden>
+    <div id="stick"><i></i></div>
+    <div id="pads"><button data-k="kick">Kick</button><button data-k="grabL">Grab</button><button data-k="throw">Throw</button><button data-k="guard">Guard</button><button data-k="crouch">Duck</button><button data-k="jump">Jump</button><button data-k="left" class="hit">Left</button><button data-k="right" class="hit">Right</button></div>
+    <button id="tpause" aria-label="Pause">Pause</button>
+  </div>
+</div>
+<main id="menu">
+  <section id="home">
+    <h1>Glass Jaw</h1>
+    <p class="lede">Two hands, one loose jaw. Everything that moves is simulated, including you.</p>
+    <div id="modes"></div>
+    <div class="row"><span id="lvl-label">Opponent</span><div class="seg" id="level" role="radiogroup" aria-labelledby="lvl-label"></div></div>
+    <div class="links"><button id="open-controls">Controls</button><button id="open-settings">Settings</button></div>
+  </section>
+  <section id="controls" hidden>
+    <h2>Controls</h2>
+    <div id="keys"></div>
+    <div class="links"><button data-back>Back</button></div>
+  </section>
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <div class="row"><label for="gore">Blood</label><select id="gore"><option value="1">On</option><option value="0">Off</option></select></div>
+    <div class="row"><label for="cam">Camera</label><select id="cam"><option value="third">Over the shoulder</option><option value="first">First person</option></select></div>
+    <div class="row"><label for="sens">Look speed</label><input id="sens" type="range" min="0.3" max="2.5" step="0.05"></div>
+    <div class="row"><label for="vol">Volume</label><input id="vol" type="range" min="0" max="1" step="0.05"></div>
+    <div class="row"><label for="res">Picture</label><select id="res"><option value="1">Sharp</option><option value="0.6">Faster</option><option value="0.3">Chunky pixels</option></select></div>
+    <div class="links"><button data-back>Back</button></div>
+  </section>
+  <section id="pause" hidden>
+    <h2 id="ptitle">Paused</h2>
+    <div id="pbtns"></div>
+    <div id="yard" hidden></div>
+  </section>
+</main>
+<div id="load">Loading the car park…</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

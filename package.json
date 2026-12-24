@@ -1,0 +1,11 @@
+{
+  "name": "glass-jaw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Physics-driven active-ragdoll fighting game",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "node --test tests/sim.test.mjs"
+  }
+}
